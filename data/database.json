@@ -1,6 +1,6 @@
 {
-  "_version": 531,
-  "_localModified": 1795792228351,
+  "_version": 532,
+  "_localModified": 1796033765034,
   "project": {
     "title": "SAÉ BUT3 GEII Troyes - Supervision & Avancement",
     "sub_title": "Véhicule Autonome et Domotique (Promo 2025-2026)",
@@ -251,20 +251,30 @@
   ],
   "journal": [
     {
-      "id": "J3064",
-      "date": "2026-11-26 18:47",
-      "author": "locko",
-      "title": "Cahier des charges avancement",
-      "content": "Rédaction du cahier des charges, avancement 70%\nA faire : vérifier chaque points clés, ajustement, approfondissement (optionnel)",
-      "taskId": null,
+      "id": "J8350",
+      "date": "2026-11-27 16:10",
+      "author": "diouf",
+      "title": "Avancement de l'analyse fonctionnelle",
+      "content": "Le fichier ci-joint présente et récapitule ce que j'ai fait aujourd'hui.",
+      "taskId": "T101",
       "tags": [
+        "T101",
         "Avancement"
       ],
       "file": {
-        "name": "Cahier_des_Charges_SAE_GEII (1).docx",
-        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795715240573_Cahier_des_Charges_SAE_GEII__1_.docx",
-        "size": "Document Word"
-      }
+        "name": "Fiche Récapitulative — Analyse Fonctionnelle Batterie Kart-1.pdf",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795792226895_Fiche_R_capitulative___Analyse_Fonctionnelle_Batterie_Kart-1.pdf",
+        "size": "145 KB",
+        "folder": null
+      },
+      "files": [
+        {
+          "name": "Fiche Récapitulative — Analyse Fonctionnelle Batterie Kart-1.pdf",
+          "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795792226895_Fiche_R_capitulative___Analyse_Fonctionnelle_Batterie_Kart-1.pdf",
+          "size": "145 KB",
+          "folder": null
+        }
+      ]
     },
     {
       "id": "J9488",
@@ -290,30 +300,20 @@
       ]
     },
     {
-      "id": "J8350",
-      "date": "2026-11-27 16:10",
-      "author": "diouf",
-      "title": "Avancement de l'analyse fonctionnelle",
-      "content": "Le fichier ci-joint présente et récapitule ce que j'ai fait aujourd'hui.",
-      "taskId": "T101",
+      "id": "J3064",
+      "date": "2026-11-26 18:47",
+      "author": "locko",
+      "title": "Cahier des charges avancement",
+      "content": "Rédaction du cahier des charges, avancement 70%\nA faire : vérifier chaque points clés, ajustement, approfondissement (optionnel)",
+      "taskId": null,
       "tags": [
-        "T101",
         "Avancement"
       ],
       "file": {
-        "name": "Fiche Récapitulative — Analyse Fonctionnelle Batterie Kart-1.pdf",
-        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795792226895_Fiche_R_capitulative___Analyse_Fonctionnelle_Batterie_Kart-1.pdf",
-        "size": "145 KB",
-        "folder": null
-      },
-      "files": [
-        {
-          "name": "Fiche Récapitulative — Analyse Fonctionnelle Batterie Kart-1.pdf",
-          "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795792226895_Fiche_R_capitulative___Analyse_Fonctionnelle_Batterie_Kart-1.pdf",
-          "size": "145 KB",
-          "folder": null
-        }
-      ]
+        "name": "Cahier_des_Charges_SAE_GEII (1).docx",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795715240573_Cahier_des_Charges_SAE_GEII__1_.docx",
+        "size": "Document Word"
+      }
     }
   ],
   "files": [
@@ -444,7 +444,6 @@
     "Cahier des Charges",
     "Photos & Schémas",
     "Documentation",
-    "Livrables",
-    "Codes & Sources"
+    "Livrables"
   ]
 }
