@@ -1,0 +1,534 @@
+{
+  "_version": 600,
+  "_localModified": 1796131206289,
+  "project": {
+    "title": "SAÉ BUT3 GEII Troyes - Supervision & Avancement",
+    "sub_title": "Véhicule Autonome et Domotique (Promo 2025-2026)",
+    "wiki_urls": [
+      "https://wikigeii.iut-troyes.univ-reims.fr/index.php?title=Cours:SaeS5",
+      "https://wikigeii.iut-troyes.univ-reims.fr/index.php?title=Cours:SaeBUT3_25_26"
+    ],
+    "last_updated": "2026-11-26T18:55:00"
+  },
+  "members": [
+    {
+      "id": "bouras",
+      "name": "Bouras",
+      "fullName": "Chihabedinne Bouras",
+      "role": "Membre",
+      "avatar": "BO",
+      "progress": 0
+    },
+    {
+      "id": "damou",
+      "name": "Damou",
+      "fullName": "Billy Damou",
+      "role": "Membre",
+      "avatar": "DA",
+      "progress": 0
+    },
+    {
+      "id": "diouf",
+      "name": "Diouf",
+      "fullName": "Cheikh Sherif Diouf",
+      "role": "Membre",
+      "avatar": "DI",
+      "progress": 0
+    },
+    {
+      "id": "elghazouani",
+      "name": "Al Gahzouany",
+      "fullName": "Yazid El Ghazouany",
+      "role": "Membre",
+      "avatar": "EL",
+      "progress": 0
+    },
+    {
+      "id": "locko",
+      "name": "Locko",
+      "fullName": "Samuela Locko",
+      "role": "Membre",
+      "avatar": "LO",
+      "progress": 0
+    }
+  ],
+  "milestones": [
+    {
+      "id": "L0",
+      "name": "Livrable 0 - Cadrage & CdCF",
+      "date": "2026-11-27",
+      "desc": "Cadrage général et validation du Cahier des Charges Fonctionnel (CdCF).",
+      "done": true
+    },
+    {
+      "id": "L1",
+      "name": "Livrable 1 - Analyse Fonctionnelle",
+      "date": "2026-12-07",
+      "desc": "Analyse fonctionnelle finalisée, architecture par blocs et étude des sous-systèmes.",
+      "done": false
+    },
+    {
+      "id": "L2",
+      "name": "Livrable 2 - Soutenance & Démonstrations",
+      "date": "2027-01-24",
+      "desc": "Soutenance orale, démonstrations en conditions réelles et bancs de test associés.",
+      "done": false
+    },
+    {
+      "id": "L3",
+      "name": "Livrable 3 - Clôture & Maintenance",
+      "date": "2027-03-14",
+      "desc": "Validation globale de maintenance, dossier technique de synthèse et clôture SAÉ.",
+      "done": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T101",
+      "title": "[F1.1] Alimentation & Batteries (Pack 48V)",
+      "category": "Véhicule Autonome",
+      "assignees": [
+        "diouf"
+      ],
+      "assignee": "diouf",
+      "milestone": "L1",
+      "desc": "Volet 1 : Kart — Alimentation & Batteries.\n\nDescription synthétique : Pack 48 V DC (20-30 Ah), coupe-circuit d'urgence bipolaire et fusible calibré.\n\nSpécifications clés : 48V DC (42-54,6V), 1-1,5 kWh, fusible 120% Inom.\nNiveau de difficulté : 5.0/10 (Moyenne).\nJustification : Expertise des batteries existantes, bilan de puissance, câblage de puissance et conformité sécurité (NF EN 60204-1).",
+      "status": "in_progress",
+      "branch": "task/t101-f11-alim-batteries",
+      "creator": "damou",
+      "createdAt": "2026-11-27T10:55:00.000Z"
+    },
+    {
+      "id": "T102",
+      "title": "[F1.2] Recharge Solaire & Borne de charge",
+      "category": "Véhicule Autonome",
+      "assignees": [
+        "damou"
+      ],
+      "assignee": "damou",
+      "milestone": "L1",
+      "desc": "Volet 1 : Kart — Recharge Solaire & Borne.\n\nDescription synthétique : 8 panneaux PV (2000 Wc, 4S2P), régulateur MPPT, batterie tampon 50 Ah (< 6 h).\n\nSpécifications clés : 2000 Wc, MPPT 250V/50A, tampon 50 Ah, rendement > 85%.\nNiveau de difficulté : 6.0/10 (Moyenne).\nJustification : Dimensionnement électrotechnique, relevés I(V), interconnexion sécurisée borne/kart (NF EN 61851) et protections AC/DC.",
+      "status": "in_progress",
+      "branch": "task/t102-f12-recharge-solaire",
+      "creator": "damou",
+      "createdAt": "2026-11-27T10:55:00.000Z"
+    },
+    {
+      "id": "T103",
+      "title": "[F1.3] Maintien de voie (Guidage Autonome)",
+      "category": "Véhicule Autonome",
+      "assignees": [
+        "bouras"
+      ],
+      "assignee": "bouras",
+      "milestone": "L1",
+      "desc": "Volet 1 : Kart — Maintien de voie.\n\nDescription synthétique : Détection de marquage au sol par caméra/optique (1-5 m, écart <= 15 cm à 10 km/h).\n\nSpécifications clés : Portée 1-5 m, écart latéral <= 15 cm, vitesse 10-15 km/h.\nNiveau de difficulté : 9.0/10 (Élevée).\nJustification : Forte charge en recherche et développement : traitement d'image/signal, asservissement directionnel temps réel et calibration sur piste.",
+      "status": "in_progress",
+      "branch": "task/t103-f13-maintien-voie",
+      "creator": "damou",
+      "createdAt": "2026-11-27T10:55:00.000Z"
+    },
+    {
+      "id": "T104",
+      "title": "[F1.4] Stationnement automatisé & Manœuvres",
+      "category": "Véhicule Autonome",
+      "assignees": [
+        "bouras"
+      ],
+      "assignee": "bouras",
+      "milestone": "L1",
+      "desc": "Volet 1 : Kart — Stationnement automatisé.\n\nDescription synthétique : Détection d'obstacles ultrasons/LiDAR (0,15-3 m) et manœuvre sur place de 2,5 x 1,8 m.\n\nSpécifications clés : Ultrasons/LiDAR 0,15-3 m (rés. <= 3 cm), place 2,5x1,8 m.\nNiveau de difficulté : 9.0/10 (Élevée).\nJustification : Algorithmes de trajectoire complexes, fusion de capteurs périphériques et nombreux essais terrain pour éviter tout choc.",
+      "status": "todo",
+      "branch": "task/t104-f14-stationnement-auto",
+      "creator": "damou",
+      "createdAt": "2026-11-27T10:55:00.000Z"
+    },
+    {
+      "id": "T111",
+      "title": "[F1.5] Supervision du Kart via l'écran (IHM Embarquée)",
+      "category": "Véhicule Autonome",
+      "assignees": [
+        "bouras"
+      ],
+      "assignee": "bouras",
+      "milestone": "L1",
+      "desc": "Volet 1 : Kart — Supervision embarquée sur écran tactile / interface pilote.\n\nDescription synthétique : Affichage et contrôle en temps réel des paramètres du kart (tension pack 48V, consommation courant, vitesse, télémétrie capteurs ultrasons/LiDAR, commutation des modes autonome / manuel, alertes de sécurité et diagnostic).\n\nSpécifications clés : Écran tactile embarqué, temps de rafraîchissement < 500 ms, communication bus série / CAN / Modbus avec le contrôleur moteur et l'électronique de bord.\nNiveau de difficulté : 7.0/10 (Moyenne à Élevée).\nJustification : Conception de l'interface graphique (GUI), intégration matérielle ergonomique sur le tableau de bord du kart et gestion des flux de télémétrie temps réel.",
+      "status": "todo",
+      "branch": "task/t111-supervision-kart-ecran",
+      "creator": "bouras",
+      "createdAt": "2026-11-27T11:08:00.000Z"
+    },
+    {
+      "id": "T105",
+      "title": "[F2.1] Récupération de chaleur (LTG)",
+      "category": "Domotique LTG",
+      "assignees": [
+        "elghazouani"
+      ],
+      "assignee": "elghazouani",
+      "milestone": "L1",
+      "desc": "Volet 2 : GTB — Récupération chaleur (LTG).\n\nDescription synthétique : Pilotage VMC/aéro-éjecteur dès que T_LTG >= 25 °C et T_local < 20 °C (alerte 28 °C).\n\nSpécifications clés : Précision <= +/-0,5 °C, seuil 25 °C / 20 °C, alerte 28 °C.\nNiveau de difficulté : 5.0/10 (Moyenne).\nJustification : Capteurs différentiels précis (+/- 0,5 °C), régulation par hystérésis et intégration mécanique/aéraulique sur l'existant.",
+      "status": "todo",
+      "branch": "task/t105-f21-recup-chaleur-ltg",
+      "creator": "damou",
+      "createdAt": "2026-11-27T10:55:00.000Z"
+    },
+    {
+      "id": "T106",
+      "title": "[F2.2] Refroidissement nocturne (Free-cooling)",
+      "category": "Domotique LTG",
+      "assignees": [
+        "locko"
+      ],
+      "assignee": "locko",
+      "milestone": "L1",
+      "desc": "Volet 2 : GTB — Refroidissement nocturne.\n\nDescription synthétique : Free-cooling de 22 h à 6 h si T_int > 23 °C et Delta_T >= 3 °C (arrêt à 20 °C).\n\nSpécifications clés : Plage 22h-06h, T_int > 23 °C, Delta_T >= 3 °C, arrêt 20 °C.\nNiveau de difficulté : 4.0/10 (Faible).\nJustification : Logique séquentielle simple combinant horloge temps réel (RTC) et comparaison de sondes intérieure/extérieure.",
+      "status": "todo",
+      "branch": "task/t106-f22-refroidissement-nocturne",
+      "creator": "damou",
+      "createdAt": "2026-11-27T10:55:00.000Z"
+    },
+    {
+      "id": "T107",
+      "title": "[F2.3] Pilotage éclairage automatisé",
+      "category": "Domotique LTG",
+      "assignees": [
+        "locko"
+      ],
+      "assignee": "locko",
+      "milestone": "L1",
+      "desc": "Volet 2 : GTB — Pilotage éclairage.\n\nDescription synthétique : Détection de présence (PIR/micro-ondes) + luxmétrie, extinction progressive (2 à 5 min).\n\nSpécifications clés : Capteurs PIR/micro-ondes + luxmètre, tempo 2 à 5 min.\nNiveau de difficulté : 3.0/10 (Faible).\nJustification : Standard en domotique : câblage capteurs, réglage des seuils de luminosité et temporisations.",
+      "status": "in_progress",
+      "branch": "task/t107-f23-pilotage-eclairage",
+      "creator": "damou",
+      "createdAt": "2026-11-27T10:55:00.000Z"
+    },
+    {
+      "id": "T108",
+      "title": "[F2.4] Contrôle d'accès & Sécurité (Salle 3D)",
+      "category": "Domotique LTG",
+      "assignees": [
+        "elghazouani"
+      ],
+      "assignee": "elghazouani",
+      "milestone": "L1",
+      "desc": "Volet 2 : GTB — Accès & Sécurité (Salle 3D).\n\nDescription synthétique : Badge RFID/digicode journalisé, détection COV/fumée, coupure puissance à 30 °C.\n\nSpécifications clés : RFID/digicode, T 18-25 °C, COV/fumée, disjonction >= 30 °C.\nNiveau de difficulté : 6.0/10 (Moyenne).\nJustification : Gestion de base de données badges, sécurité incendie/thermique avec disjonction relais sur imprimantes 3D.",
+      "status": "in_progress",
+      "branch": "task/t108-f24-acces-securite-3d",
+      "creator": "damou",
+      "createdAt": "2026-11-27T10:55:00.000Z"
+    },
+    {
+      "id": "T109",
+      "title": "[F2.5] Arrosage automatique intelligent",
+      "category": "Domotique LTG",
+      "assignees": [
+        "diouf"
+      ],
+      "assignee": "diouf",
+      "milestone": "L1",
+      "desc": "Volet 2 : GTB — Arrosage automatique.\n\nDescription synthétique : Déclenchement si humidité sol < 30 % (débit 0,2-0,5 L/min, 30 s max) + sécurité niveau bas.\n\nSpécifications clés : Humidité < 30 %, débit 0,2-0,5 L/min, tempo max 30 s.\nNiveau de difficulté : 3.0/10 (Faible).\nJustification : Logique combinatoire basique avec sécurités anti-marche à sec et anti-débordement faciles à tester.",
+      "status": "todo",
+      "branch": "task/t109-f25-arrosage-automatique",
+      "creator": "damou",
+      "createdAt": "2026-11-27T10:55:00.000Z"
+    },
+    {
+      "id": "T110",
+      "title": "[F2.6] Bus & Supervision centrale (Modbus / MQTT)",
+      "category": "Supervision & Comm",
+      "assignees": [
+        "damou"
+      ],
+      "assignee": "damou",
+      "milestone": "L1",
+      "desc": "Volet 2 : GTB — Bus & Supervision centrale.\n\nDescription synthétique : Modbus RTU (RS485) + passerelle MQTT, tableau de bord (< 2 s) et historique >= 30 jours.\n\nSpécifications clés : RS485 Modbus RTU, MQTT, rafraîchissement < 2 s, histo >= 30 j.\nNiveau de difficulté : 8.0/10 (Élevée).\nJustification : Gros travail d'intégration : déploiement du bus RS485 dans le bâtiment, passerelle réseau, base de données et interface graphique unifiée.",
+      "status": "todo",
+      "branch": "task/t110-f26-bus-supervision-mqtt",
+      "creator": "damou",
+      "createdAt": "2026-11-27T10:55:00.000Z"
+    }
+  ],
+  "journal": [
+    {
+      "id": "J8350",
+      "date": "2026-11-27 16:10",
+      "author": "diouf",
+      "title": "Avancement de l'analyse fonctionnelle",
+      "content": "Le fichier ci-joint présente et récapitule ce que j'ai fait aujourd'hui.",
+      "taskId": "T101",
+      "tags": [
+        "T101",
+        "Avancement"
+      ],
+      "file": {
+        "name": "Fiche Récapitulative — Analyse Fonctionnelle Batterie Kart-1.pdf",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795792226895_Fiche_R_capitulative___Analyse_Fonctionnelle_Batterie_Kart-1.pdf",
+        "size": "145 KB",
+        "folder": null
+      },
+      "files": [
+        {
+          "name": "Fiche Récapitulative — Analyse Fonctionnelle Batterie Kart-1.pdf",
+          "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795792226895_Fiche_R_capitulative___Analyse_Fonctionnelle_Batterie_Kart-1.pdf",
+          "size": "145 KB",
+          "folder": null
+        }
+      ]
+    },
+    {
+      "id": "J8882",
+      "date": "2026-11-27 15:49",
+      "author": "bouras",
+      "title": "debut de raisonnement fonction et analyse composant debut de raisonnement fonction et analyse composant",
+      "content": "composant listé \nfonction listé \na faire , developper les fonctions + pcb",
+      "taskId": "T103",
+      "tags": [
+        "T103",
+        "Avancement"
+      ],
+      "file": {
+        "name": "Rapport_Ingenierie_Systeme_Bouras.pdf",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795790997449_Rapport_Ingenierie_Systeme_Bouras.pdf",
+        "size": "194 KB",
+        "folder": null
+      },
+      "files": [
+        {
+          "name": "Rapport_Ingenierie_Systeme_Bouras.pdf",
+          "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795790997449_Rapport_Ingenierie_Systeme_Bouras.pdf",
+          "size": "194 KB",
+          "folder": null
+        }
+      ]
+    },
+    {
+      "id": "J9525",
+      "date": "2026-11-27 13:18",
+      "author": "damou",
+      "title": "Shema",
+      "content": "realisation de shemas generaux sur la borne de recharge",
+      "taskId": "T102",
+      "tags": [
+        "T102",
+        "Avancement"
+      ],
+      "file": {
+        "name": "borne de recharge.pdf",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795781928174_borne_de_recharge.pdf",
+        "size": "96 KB",
+        "folder": null
+      },
+      "files": [
+        {
+          "name": "borne de recharge.pdf",
+          "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795781928174_borne_de_recharge.pdf",
+          "size": "96 KB",
+          "folder": null
+        }
+      ]
+    },
+    {
+      "id": "J9488",
+      "date": "2026-11-27 10:15",
+      "author": "bouras",
+      "title": "cahier des charges avancement",
+      "content": "donnée sur chaque tache  et format amelioré\n\nA faire : verifié chaque parti du fichiers pour ce mettre d'accord sur le fichier fini ; commencer à penser la repartition",
+      "taskId": null,
+      "tags": [
+        "Avancement"
+      ],
+      "file": {
+        "name": "Cahier_des_Charges_SAE_GEII_Damou_LinkedInStyle.pdf",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795770917840_Cahier_des_Charges_SAE_GEII_Damou_LinkedInStyle.pdf",
+        "size": "294 KB"
+      },
+      "files": [
+        {
+          "name": "Cahier_des_Charges_SAE_GEII_Damou_LinkedInStyle.pdf",
+          "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795770917840_Cahier_des_Charges_SAE_GEII_Damou_LinkedInStyle.pdf",
+          "size": "294 KB"
+        }
+      ]
+    },
+    {
+      "id": "J3064",
+      "date": "2026-11-26 18:47",
+      "author": "locko",
+      "title": "Cahier des charges avancement",
+      "content": "Rédaction du cahier des charges, avancement 70%\nA faire : vérifier chaque points clés, ajustement, approfondissement (optionnel)",
+      "taskId": null,
+      "tags": [
+        "Avancement"
+      ],
+      "file": {
+        "name": "Cahier_des_Charges_SAE_GEII (1).docx",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795715240573_Cahier_des_Charges_SAE_GEII__1_.docx",
+        "size": "Document Word"
+      }
+    }
+  ],
+  "files": [
+    {
+      "name": "Cahier_des_Charges_SAE_GEII_Fini.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/Cahier_des_Charges_SAE_GEII_Fini.pdf",
+      "folder": "Cahier des charges fini",
+      "category": "Livrable",
+      "uploader": "bouras",
+      "date": "2026-11-27 12:09"
+    },
+    {
+      "name": "Cahier_des_Charges_SAE_GEII_Damou_LinkedInStyle.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795769145033_Cahier_des_Charges_SAE_GEII_Damou_LinkedInStyle.pdf",
+      "uploader": "bouras",
+      "date": "2026-11-27 09:45",
+      "size": "397 KB (9 pages)",
+      "category": "Cahier des Charges",
+      "folder": "Cahier des Charges"
+    },
+    {
+      "name": "cahier_des_charges_geii_s5.pdf",
+      "url": "https://wikigeii.iut-troyes.univ-reims.fr/index.php?title=Cours:SaeS5",
+      "uploader": "bouras",
+      "date": "2026-11-25 14:00",
+      "size": "Lien Wiki Officiel",
+      "category": "Documentation",
+      "folder": "Documentation"
+    },
+    {
+      "name": "Cahier_des_Charges_SAE_GEII (1).docx",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795715240573_Cahier_des_Charges_SAE_GEII__1_.docx",
+      "uploader": "locko",
+      "date": "2026-11-26 18:47",
+      "size": "Document Word",
+      "category": "Livrable",
+      "folder": "Cahier des Charges"
+    },
+    {
+      "name": "Cahier_des_Charges_SAE_BUT3_GEII_LinkedInStyle.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795717021284_Cahier_des_Charges_SAE_BUT3_GEII_LinkedInStyle.pdf",
+      "uploader": "bouras",
+      "date": "2026-11-26 19:17",
+      "category": "Fichier",
+      "folder": "Cahier des Charges"
+    },
+    {
+      "name": "IMG_9315.jpeg",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795744072522_IMG_9315.jpeg",
+      "uploader": "bouras",
+      "date": "2026-11-27 02:47",
+      "category": "Fichier",
+      "folder": "Photos & Schémas"
+    },
+    {
+      "name": "IMG_9314.jpeg",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795744076160_IMG_9314.jpeg",
+      "uploader": "bouras",
+      "date": "2026-11-27 02:47",
+      "category": "Fichier",
+      "folder": "Photos & Schémas"
+    },
+    {
+      "name": "IMG_9309.jpeg",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795744079230_IMG_9309.jpeg",
+      "uploader": "bouras",
+      "date": "2026-11-27 02:47",
+      "category": "Fichier",
+      "folder": "Photos & Schémas"
+    },
+    {
+      "name": "IMG_9306.jpeg",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795744081484_IMG_9306.jpeg",
+      "uploader": "bouras",
+      "date": "2026-11-27 02:48",
+      "category": "Fichier",
+      "folder": "Photos & Schémas"
+    },
+    {
+      "name": "Cahier_des_Charges_SAE_GEII.docx-1.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795768636418_Cahier_des_Charges_SAE_GEII.docx-1.pdf",
+      "uploader": "damou",
+      "date": "2026-11-27 09:37",
+      "category": "Fichier",
+      "folder": "Cahier des Charges"
+    },
+    {
+      "name": "Cahier_des_Charges_SAE_GEII_Damou_LinkedInStyle.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795770141850_Cahier_des_Charges_SAE_GEII_Damou_LinkedInStyle.pdf",
+      "uploader": "bouras",
+      "date": "2026-11-27 10:02",
+      "category": "Fichier",
+      "folder": "Corbeille",
+      "_previousFolder": "Cahier des Charges",
+      "deletedAt": "2026-11-27 11:56",
+      "deletedBy": "bouras"
+    },
+    {
+      "name": "Cahier_des_Charges_SAE_GEII_Damou_LinkedInStyle.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795770917840_Cahier_des_Charges_SAE_GEII_Damou_LinkedInStyle.pdf",
+      "uploader": "bouras",
+      "date": "2026-11-27 10:15",
+      "category": "Journal",
+      "folder": "Corbeille",
+      "_previousFolder": "Cahier des Charges",
+      "deletedAt": "2026-11-27 11:56",
+      "deletedBy": "bouras"
+    },
+    {
+      "name": "Analyse_Fonctions_Difficulte_SAE_GEII.xlsx",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795773097300_Analyse_Fonctions_Difficulte_SAE_GEII.xlsx",
+      "uploader": "damou",
+      "date": "2026-11-27 10:51",
+      "category": "Livrable",
+      "folder": "Livrables"
+    },
+    {
+      "name": "Fiche Récapitulative — Analyse Fonctionnelle Batterie Kart-1.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795792226895_Fiche_R_capitulative___Analyse_Fonctionnelle_Batterie_Kart-1.pdf",
+      "uploader": "diouf",
+      "date": "2026-11-27 16:10",
+      "category": "Journal",
+      "folder": null
+    },
+    {
+      "name": "Cahier_des_Charges_SAE_GEII_Fini_corrige-1.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795789072092_Cahier_des_Charges_SAE_GEII_Fini_corrige-1.pdf",
+      "uploader": "elghazouani",
+      "date": "2026-11-27 15:17",
+      "category": "Fichier",
+      "folder": "Cahier des charges fini"
+    },
+    {
+      "name": "Rapport_Ingenierie_Systeme_Bouras.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795790997449_Rapport_Ingenierie_Systeme_Bouras.pdf",
+      "uploader": "bouras",
+      "date": "2026-11-27 15:49",
+      "category": "Journal",
+      "folder": null
+    },
+    {
+      "name": "borne de recharge.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795781928174_borne_de_recharge.pdf",
+      "uploader": "damou",
+      "date": "2026-11-27 13:18",
+      "category": "Journal",
+      "folder": null
+    },
+    {
+      "name": "IMG_9307.jpeg",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795744083944_IMG_9307.jpeg",
+      "uploader": "bouras",
+      "date": "2026-11-27 02:48",
+      "category": "Fichier",
+      "folder": "Photos & Schémas"
+    }
+  ],
+  "folders": [
+    "Cahier des charges fini",
+    "Cahier des Charges",
+    "Photos & Schémas",
+    "Documentation",
+    "Livrables"
+  ],
+  "_minAppVersion": "2026-12-01-v2"
+}
