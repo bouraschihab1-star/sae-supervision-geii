@@ -1,6 +1,6 @@
 {
-  "_version": 600,
-  "_localModified": 1796131206289,
+  "_version": 601,
+  "_localModified": 1796163064825,
   "project": {
     "title": "SAÉ BUT3 GEII Troyes - Supervision & Avancement",
     "sub_title": "Véhicule Autonome et Domotique (Promo 2025-2026)",
@@ -251,6 +251,38 @@
   ],
   "journal": [
     {
+      "id": "J4388",
+      "date": "2026-12-01 23:11",
+      "author": "bouras",
+      "title": "rapport j2",
+      "content": "projet aide a la conduite maintien de voix en cours , diagramme general en pieuvre",
+      "taskId": "T103",
+      "tags": [
+        "T103",
+        "Avancement"
+      ],
+      "file": {
+        "name": "pieuvre_bouras_spe.drawio",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1796163062241_pieuvre_bouras_spe.drawio",
+        "size": "53 KB",
+        "folder": null,
+        "uploader": "bouras",
+        "date": "2026-12-01 23:11",
+        "category": "Journal"
+      },
+      "files": [
+        {
+          "name": "pieuvre_bouras_spe.drawio",
+          "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1796163062241_pieuvre_bouras_spe.drawio",
+          "size": "53 KB",
+          "folder": null,
+          "uploader": "bouras",
+          "date": "2026-12-01 23:11",
+          "category": "Journal"
+        }
+      ]
+    },
+    {
       "id": "J8350",
       "date": "2026-11-27 16:10",
       "author": "diouf",
@@ -369,6 +401,14 @@
     }
   ],
   "files": [
+    {
+      "name": "pieuvre_bouras_spe.drawio",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1796163062241_pieuvre_bouras_spe.drawio",
+      "uploader": "bouras",
+      "date": "2026-12-01 23:11",
+      "category": "Journal",
+      "folder": null
+    },
     {
       "name": "Cahier_des_Charges_SAE_GEII_Fini.pdf",
       "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/Cahier_des_Charges_SAE_GEII_Fini.pdf",
