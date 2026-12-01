@@ -1,6 +1,6 @@
 {
-  "_version": 532,
-  "_localModified": 1796033765034,
+  "_version": 600,
+  "_localModified": 1796131206289,
   "project": {
     "title": "SAÉ BUT3 GEII Troyes - Supervision & Avancement",
     "sub_title": "Véhicule Autonome et Domotique (Promo 2025-2026)",
@@ -108,7 +108,7 @@
       "assignee": "damou",
       "milestone": "L1",
       "desc": "Volet 1 : Kart — Recharge Solaire & Borne.\n\nDescription synthétique : 8 panneaux PV (2000 Wc, 4S2P), régulateur MPPT, batterie tampon 50 Ah (< 6 h).\n\nSpécifications clés : 2000 Wc, MPPT 250V/50A, tampon 50 Ah, rendement > 85%.\nNiveau de difficulté : 6.0/10 (Moyenne).\nJustification : Dimensionnement électrotechnique, relevés I(V), interconnexion sécurisée borne/kart (NF EN 61851) et protections AC/DC.",
-      "status": "todo",
+      "status": "in_progress",
       "branch": "task/t102-f12-recharge-solaire",
       "creator": "damou",
       "createdAt": "2026-11-27T10:55:00.000Z"
@@ -198,7 +198,7 @@
       "assignee": "locko",
       "milestone": "L1",
       "desc": "Volet 2 : GTB — Pilotage éclairage.\n\nDescription synthétique : Détection de présence (PIR/micro-ondes) + luxmétrie, extinction progressive (2 à 5 min).\n\nSpécifications clés : Capteurs PIR/micro-ondes + luxmètre, tempo 2 à 5 min.\nNiveau de difficulté : 3.0/10 (Faible).\nJustification : Standard en domotique : câblage capteurs, réglage des seuils de luminosité et temporisations.",
-      "status": "todo",
+      "status": "in_progress",
       "branch": "task/t107-f23-pilotage-eclairage",
       "creator": "damou",
       "createdAt": "2026-11-27T10:55:00.000Z"
@@ -213,7 +213,7 @@
       "assignee": "elghazouani",
       "milestone": "L1",
       "desc": "Volet 2 : GTB — Accès & Sécurité (Salle 3D).\n\nDescription synthétique : Badge RFID/digicode journalisé, détection COV/fumée, coupure puissance à 30 °C.\n\nSpécifications clés : RFID/digicode, T 18-25 °C, COV/fumée, disjonction >= 30 °C.\nNiveau de difficulté : 6.0/10 (Moyenne).\nJustification : Gestion de base de données badges, sécurité incendie/thermique avec disjonction relais sur imprimantes 3D.",
-      "status": "todo",
+      "status": "in_progress",
       "branch": "task/t108-f24-acces-securite-3d",
       "creator": "damou",
       "createdAt": "2026-11-27T10:55:00.000Z"
@@ -272,6 +272,58 @@
           "name": "Fiche Récapitulative — Analyse Fonctionnelle Batterie Kart-1.pdf",
           "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795792226895_Fiche_R_capitulative___Analyse_Fonctionnelle_Batterie_Kart-1.pdf",
           "size": "145 KB",
+          "folder": null
+        }
+      ]
+    },
+    {
+      "id": "J8882",
+      "date": "2026-11-27 15:49",
+      "author": "bouras",
+      "title": "debut de raisonnement fonction et analyse composant debut de raisonnement fonction et analyse composant",
+      "content": "composant listé \nfonction listé \na faire , developper les fonctions + pcb",
+      "taskId": "T103",
+      "tags": [
+        "T103",
+        "Avancement"
+      ],
+      "file": {
+        "name": "Rapport_Ingenierie_Systeme_Bouras.pdf",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795790997449_Rapport_Ingenierie_Systeme_Bouras.pdf",
+        "size": "194 KB",
+        "folder": null
+      },
+      "files": [
+        {
+          "name": "Rapport_Ingenierie_Systeme_Bouras.pdf",
+          "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795790997449_Rapport_Ingenierie_Systeme_Bouras.pdf",
+          "size": "194 KB",
+          "folder": null
+        }
+      ]
+    },
+    {
+      "id": "J9525",
+      "date": "2026-11-27 13:18",
+      "author": "damou",
+      "title": "Shema",
+      "content": "realisation de shemas generaux sur la borne de recharge",
+      "taskId": "T102",
+      "tags": [
+        "T102",
+        "Avancement"
+      ],
+      "file": {
+        "name": "borne de recharge.pdf",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795781928174_borne_de_recharge.pdf",
+        "size": "96 KB",
+        "folder": null
+      },
+      "files": [
+        {
+          "name": "borne de recharge.pdf",
+          "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795781928174_borne_de_recharge.pdf",
+          "size": "96 KB",
           "folder": null
         }
       ]
@@ -437,6 +489,38 @@
       "date": "2026-11-27 16:10",
       "category": "Journal",
       "folder": null
+    },
+    {
+      "name": "Cahier_des_Charges_SAE_GEII_Fini_corrige-1.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795789072092_Cahier_des_Charges_SAE_GEII_Fini_corrige-1.pdf",
+      "uploader": "elghazouani",
+      "date": "2026-11-27 15:17",
+      "category": "Fichier",
+      "folder": "Cahier des charges fini"
+    },
+    {
+      "name": "Rapport_Ingenierie_Systeme_Bouras.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795790997449_Rapport_Ingenierie_Systeme_Bouras.pdf",
+      "uploader": "bouras",
+      "date": "2026-11-27 15:49",
+      "category": "Journal",
+      "folder": null
+    },
+    {
+      "name": "borne de recharge.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795781928174_borne_de_recharge.pdf",
+      "uploader": "damou",
+      "date": "2026-11-27 13:18",
+      "category": "Journal",
+      "folder": null
+    },
+    {
+      "name": "IMG_9307.jpeg",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1795744083944_IMG_9307.jpeg",
+      "uploader": "bouras",
+      "date": "2026-11-27 02:48",
+      "category": "Fichier",
+      "folder": "Photos & Schémas"
     }
   ],
   "folders": [
@@ -445,5 +529,6 @@
     "Photos & Schémas",
     "Documentation",
     "Livrables"
-  ]
+  ],
+  "_minAppVersion": "2026-12-01-v2"
 }
