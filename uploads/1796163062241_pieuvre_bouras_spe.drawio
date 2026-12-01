@@ -1,0 +1,579 @@
+<mxfile host="Electron" agent="Antigravity" pages="10">
+  <diagram id="p_globale" name="1. Pieuvre Spé Bouras">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="MODULE COMMANDE &amp;amp;&#xa;GUIDAGE KART (BOURAS)&#xa;F1.3 • Obs. Avant • F1.4 • Variateur" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f5f5f5;strokeWidth=2.2;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="435" y="320" width="290" height="140" as="geometry" />
+        </mxCell>
+        <UserObject label="Voie balisée (F1.3)&#xa;2 lignes blanches, écart var." link="data:page/id,p_voie" id="voie">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="485" y="45" width="190" height="65" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Obstacles devant&#xa;(Détection frontale)" link="data:page/id,p_obs" id="obs">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="810" y="100" width="190" height="65" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Place de parking (F1.4)&#xa;&amp;amp; obstacles périph." link="data:page/id,p_park" id="park">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="860" y="265" width="200" height="65" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Variateur de vitesse 48V&#xa;(Consigne &amp;amp; Bridage)" link="data:page/id,p_var" id="var">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="840" y="445" width="210" height="65" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Actionneur Direction&#xa;(Colonne / Train avant)" link="data:page/id,p_sec" id="dir">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="485" y="640" width="190" height="65" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Pédales Pilote&#xa;(Accélérateur / Frein)" link="data:page/id,p_var" id="ped">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="140" y="560" width="190" height="65" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Volant Pilote&#xa;(Prise manuelle)" link="data:page/id,p_sec" id="vol">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="90" y="405" width="180" height="65" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Arrêt d&amp;#39;Urgence (AU)&#xa;(Local / Radio)" link="data:page/id,p_sec" id="au">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="90" y="255" width="180" height="65" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="alim" value="Alim 12V / 24V&#xa;(Hors 48V)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="150" y="105" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sup" value="Supervision (F1.5)&#xa;Mode &amp;amp; Télémétrie" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="800" y="610" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="FP1 : Suivi de voie" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="voie" target="sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="FP1 / FP3 : Braquage" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sys" target="dir">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="FP2 : Éviter obstacle" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="obs" target="sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="FP2 / FP3 : Vitesse" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sys" target="var">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="FP3 : Stationner (F1.4)" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="park" target="sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="FC1 : Priorité pédales" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ped" target="sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="FC2 : Reprise volant" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="vol" target="sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="FC3 : Coupure AU" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="au" target="sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="FC4 : Énergie BT" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="alim" target="sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="FC5 : IHM / État" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sup" target="sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p_voie" name="2. Suivi de Voie (F1.3)">
+    <mxGraphModel dx="1896" dy="975" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&amp;larr; Retour Pieuvre Spé" link="data:page/id,p_globale" id="v_ret">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1">
+            <mxGeometry height="40" width="170" x="40" y="25" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="v_tit" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f0f0f0;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" value="SUIVI DE VOIE (F1.3) — ANALYSE FONCTIONNELLE COMPLÈTE" vertex="1">
+          <mxGeometry height="45" width="640" x="260" y="20" as="geometry" />
+        </mxCell>
+        <UserObject label="1. ACQUISITION CAMÉRA&#xa;Pixy2 / OV7670 / OpenMV&#xa;(Cliquer : Comparatif)" link="data:page/id,p_v_comp" id="v_cam">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1">
+            <mxGeometry height="90" width="220" x="70" y="140" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="2. CONTRAINTES TEMPS &amp;amp; PORTÉE&#xa;30 vs 60 FPS • Portée 2–3 m&#xa;(Cliquer : Formules &amp;amp; Calculs)" link="data:page/id,p_v_calc" id="v_fps">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1">
+            <mxGeometry height="90" width="230" x="340" y="140" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="3. ALGO &amp;amp; CAS LIMITES&#xa;2 lignes blanches, écart variable&#xa;(Cliquer : Détails Algo)" link="data:page/id,p_v_algo" id="v_alg">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1">
+            <mxGeometry height="90" width="220" x="620" y="140" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="4. CORRECTEUR &amp;amp; DIRECTION&#xa;Angle braquage + Vitesse&#xa;(Cliquer : Sécurité &amp;amp; Carte)" link="data:page/id,p_sec" id="v_dir">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1">
+            <mxGeometry height="90" width="220" x="890" y="140" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="ve1" edge="1" parent="1" source="v_cam" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" target="v_fps" value="Flux brut / Vecteurs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve2" edge="1" parent="1" source="v_fps" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" target="v_alg" value="Image / Données valides">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ve3" edge="1" parent="1" source="v_alg" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" target="v_dir" value="Erreur e_y, angle &amp;psi;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v_note" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" value="SYNTHÈSE FONCTIONNELLE F1.3 :&#xa;• Objectif : Maintenir le kart au centre d&amp;#39;une voie délimitée par 2 lignes blanches continues d&amp;#39;écart variable.&#xa;• Chaîne : Percevoir (1–3 m) &amp;rarr; Extraire bords G/D &amp;rarr; Calculer milieu (y_G + y_D)/2 + angle &amp;psi; &amp;rarr; Corriger braquage &amp;amp; limiter vitesse.&#xa;• Sécurité prioritaire : Pédale frein / AU / Prise manuelle volant coupent la direction via logique câblée." vertex="1">
+          <mxGeometry height="120" width="1040" x="70" y="310" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p_v_comp" name="2a. Comparatif Caméras">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&amp;larr; Retour Suivi de Voie" link="data:page/id,p_voie" id="c_ret">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="40" y="25" width="170" height="40" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="c_tit" value="COMPARATIF CAMÉRAS — SUIVI DE VOIE (3 CAMÉRAS)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f0f0f0;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="260" y="20" width="640" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="ch_0" value="Critère" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f0f0f0;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="95" width="220" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="ch_1" value="1. Pixy2 (Dispo salle)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f0f0f0;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="280" y="95" width="280" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="ch_2" value="2. ArduCam OV7670 (Magasin)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f0f0f0;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="95" width="280" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="ch_3" value="3. OpenMV Cam H7 Plus (Marché)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f0f0f0;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="840" y="95" width="280" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_0_0" value="Traitement embarqué" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="140" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_0_1" value="Oui (NXP 204 MHz — vecteurs/blocs)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="280" y="140" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_0_2" value="Non (capteur brut)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="140" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_0_3" value="Oui (STM32H7 480 MHz — MicroPython)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="840" y="140" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_1_0" value="Rafraîchissement" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="198" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_1_1" value="60 FPS constants" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="280" y="198" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_1_2" value="&amp;le; 30 FPS max (selon lecture MCU)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="198" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_1_3" value="40 à 60+ FPS" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="840" y="198" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_2_0" value="Couleur / Forme" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="256" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_2_1" value="Mode couleur+rect. faible sur blanc ; Line Tracking (1 ligne par défaut)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="280" y="256" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_2_2" value="Aucun (100 % à coder sur hôte)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="256" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_2_3" value="Libre (luminance / seuillage / 2 lignes G&amp;amp;D)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="840" y="256" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_3_0" value="Champ de vision (FOV)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="314" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_3_1" value="60° H &amp;times; 40° V (fixe)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="280" y="314" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_3_2" value="~50°–60° H (M12 interchangeable)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="314" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_3_3" value="~70° à 115° H (M12 interchangeable)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="840" y="314" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_4_0" value="Interface" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="372" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_4_1" value="SPI / I²C / UART" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="280" y="372" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_4_2" value="Parallèle 8 bits + FIFO + SCCB (I²C)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="372" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_4_3" value="UART / SPI / I²C / PWM" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="840" y="372" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_5_0" value="Disponibilité / Coût" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="430" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_5_1" value="En salle (0 €)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="280" y="430" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_5_2" value="Magasin Servante bleue (0 €)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="430" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_5_3" value="À acheter (~95–115 $)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="840" y="430" width="280" height="58" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p_v_calc" name="2b. Calculs FPS &amp; Portée">
+    <mxGraphModel dx="1896" dy="975" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&amp;larr; Retour Suivi de Voie" link="data:page/id,p_voie" id="f_ret">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1">
+            <mxGeometry height="40" width="170" x="40" y="25" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="f_tit" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f0f0f0;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" value="FORMULES &amp;amp; CALCULS : 30 vs 60 FPS, PORTÉE &amp;amp; INCERTITUDE" vertex="1">
+          <mxGeometry height="45" width="680" x="260" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;points=[[0,0,1,0,0],[0,0.25,1,0,0],[0,0.5,1,0,0],[0,0.75,1,0,0],[0,1,1,0,0],[0.25,0,1,0,0],[0.25,1,1,0,0],[0.5,0,1,0,0],[0.5,1,1,0,0],[0.75,0,1,0,0],[0.75,1,1,0,0],[1,0,1,0,0],[1,0.25,1,0,0],[1,0.5,1,0,0],[1,0.75,1,0,0],[1,1,1,0,0]];" value="1. DISTANCE AVEUGLE ENTRE 2 IMAGES (&amp;Delta;d = v / FPS, avec v = V / 3,6)&#xa;• 10 km/h (2,78 m/s) : 30 FPS = 9,3 cm | 60 FPS = 4,6 cm&#xa;• 15 km/h (4,17 m/s) : 30 FPS = 13,9 cm | 60 FPS = 6,9 cm&#xa;• 20 km/h (5,56 m/s) : 30 FPS = 18,5 cm | 60 FPS = 9,3 cm" vertex="1">
+          <mxGeometry height="120" width="510" x="60" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" value="2. RÉACTION &amp;amp; ARRÊT À 15 km/h (k=2 trames, t_act=20 ms, a_frein=4 m/s²)&#xa;• 30 FPS : t_tot = 86,7 ms &amp;rArr; d_réac = 36,1 cm | d_arrêt = 2,53 m&#xa;• 60 FPS : t_tot = 53,3 ms &amp;rArr; d_réac = 22,2 cm | d_arrêt = 2,39 m&#xa;• Dérive latérale (&amp;psi;=10°) : 30 FPS = 2,4 cm/img | 60 FPS = 1,2 cm/img" vertex="1">
+          <mxGeometry height="120" width="510" x="600" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" value="3. LARGEUR VUE AU SOL : L(d) = 2 &amp;middot; d &amp;middot; tan(FOV_H / 2)&#xa;• FOV = 60° : d=1m &amp;rArr; 1,15 m | d=2m &amp;rArr; 2,31 m | d=3m &amp;rArr; 3,46 m&#xa;• FOV = 100° : d=1m &amp;rArr; 2,38 m | d=2m &amp;rArr; 4,77 m | d=3m &amp;rArr; 7,15 m&#xa;• Condition : L(d) &amp;gt; W_max (écart max entre les 2 lignes)" vertex="1">
+          <mxGeometry height="120" width="510" x="60" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" value="4. INCERTITUDES (PIXELS &amp;amp; TANGAGE)&#xa;• Quantification centre : u(y_c) = 0,707 &amp;middot; &amp;Delta;p &amp;middot; (L(d)/N_x)&#xa;  Ex. d=3m, FOV 60°, N_x=320, &amp;Delta;p=2 px &amp;rArr; &amp;plusmn;1,53 cm (Pixy2 79 px &amp;rArr; &amp;plusmn;6,2 cm)&#xa;• Erreur portée par tangage (&amp;Delta;&amp;theta; rad) : &amp;Delta;d &amp;approx; (d² / h) &amp;middot; &amp;Delta;&amp;theta;&#xa;  Ex. h=0,8m, &amp;Delta;&amp;theta;=2° : d=2m &amp;rArr; &amp;plusmn;0,17 m | d=3m &amp;rArr; &amp;plusmn;0,39 m | d=5m &amp;rArr; &amp;plusmn;1,09 m" vertex="1">
+          <mxGeometry height="135" width="510" x="600" y="240" as="geometry" />
+        </mxCell>
+        <UserObject label="5. MODULE SCHÉMA PHYSIQUE &amp;amp; PLACEMENT SUR LE KART&#xa;Modulation hauteur h, angle &amp;alpha;, recul nez &amp;amp; déport sur largeur W_kart&#xa;(Cliquer : Ouvrir Schéma Coté &amp;amp; Formules de Recalcul)" link="data:page/id,schema_phy" id="ltVEKkpj5xzBejkEBmP1-1">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f5f5f5;strokeWidth=1.8;fontStyle=1;fontSize=11.5;" vertex="1">
+            <mxGeometry height="90" width="650" x="260" y="410" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="schema_phy" name="2d. Schéma Physique (schema_phy)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&amp;larr; Retour Calculs FPS" link="data:page/id,p_v_calc" id="sp_ret">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+            <mxGeometry x="35" y="20" width="175" height="40" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="sp_tit" value="MODULE SCHÉMA PHYSIQUE : HAUTEUR h, CHAMP AU SOL, PIXELS &amp;amp; PLACEMENT LARGEUR KART" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f0f0f0;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="230" y="18" width="895" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_box_side" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="35" y="80" width="535" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_hdr_side" value="1. VUE DE PROFIL — MODULATION HAUTEUR h, RECUL x_rec &amp;amp; INCLINAISON &amp;alpha;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f5f5f5;strokeWidth=1.2;fontStyle=1;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="35" y="80" width="535" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_gnd" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" y="355" as="sourcePoint" />
+            <mxPoint x="550" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_kart_side" value="Châssis Kart" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#eaeaea;fontSize=9.5;" vertex="1" parent="1">
+          <mxGeometry x="65" y="305" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_nez" value="Nez (h_nez)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#dcdcdc;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="185" y="290" width="45" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_w1" value="" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#888888;" vertex="1" parent="1">
+          <mxGeometry x="80" y="327" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_w2" value="" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#888888;" vertex="1" parent="1">
+          <mxGeometry x="180" y="327" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_mast" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="305" as="sourcePoint" />
+            <mxPoint x="145" y="165" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_dim_h" value="Hauteur&#xa;h" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="115" y="355" as="sourcePoint" />
+            <mxPoint x="115" y="165" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_cam_side" value="Caméra&#xa;(&amp;alpha;, FOV_V)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.8;fontStyle=1;fontSize=9.5;" vertex="1" parent="1">
+          <mxGeometry x="125" y="140" width="75" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_horiz" value="Horizontale (0°)" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;fontSize=9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="156" as="sourcePoint" />
+            <mxPoint x="330" y="156" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_ray_min" value="Bas image (&amp;alpha; + FOV_V/2)" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.3;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="162" as="sourcePoint" />
+            <mxPoint x="295" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_ray_0" value="Axe optique (&amp;alpha;)" style="endArrow=classic;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="158" as="sourcePoint" />
+            <mxPoint x="405" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_ray_max" value="Haut image (&amp;alpha; - FOV_V/2)" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.3;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="154" as="sourcePoint" />
+            <mxPoint x="535" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_blind" value="Zone aveugle nez" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="375" as="sourcePoint" />
+            <mxPoint x="295" y="375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_lbl_pts" value="x_rec (nez)          d_min                    d_0 (centre)                         d_max" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=9.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="210" y="384" width="340" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_box_top" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="590" y="80" width="535" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_hdr_top" value="2. VUE DE DESSUS — PLACEMENT SUR LARGEUR KART (W_kart) &amp;amp; TRAPÈZE L(d)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f5f5f5;strokeWidth=1.2;fontStyle=1;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="590" y="80" width="535" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_line_g" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="145" as="sourcePoint" />
+            <mxPoint x="1105" y="145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_lbl_lg" value="Ligne blanche Gauche (largeur w_lig)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="880" y="123" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_line_d" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="355" as="sourcePoint" />
+            <mxPoint x="1105" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_lbl_ld" value="Ligne blanche Droite (écart W_voie)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="880" y="358" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_axe_k" value="Axe médian Kart (y = 0)" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;strokeWidth=1.2;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="250" as="sourcePoint" />
+            <mxPoint x="1105" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_kart_top" value="KART&#xa;(Largeur&#xa;W_kart)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#eaeaea;strokeWidth=1.5;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="625" y="190" width="135" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_cam_top" value="Cam" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;fontStyle=1;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="715" y="262" width="36" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_lbl_ycam" value="Déport y_cam" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="285" width="85" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_fov_l" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="751" y="273" as="sourcePoint" />
+            <mxPoint x="1075" y="125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_fov_r" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.5;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="751" y="273" as="sourcePoint" />
+            <mxPoint x="1075" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_ld_arrow" value="Largeur vue L(d)" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.4;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="140" as="sourcePoint" />
+            <mxPoint x="1040" y="375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_wv_arrow" value="W_voie" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=9.5;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="835" y="145" as="sourcePoint" />
+            <mxPoint x="835" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sp_eq1" value="3. RECALCUL DU CHAMP ET DES PIXELS EN FONCTION DE LA HAUTEUR h ET DE &amp;alpha; :&#xa;• Distances au sol (depuis l&amp;#39;aplomb caméra) :&#xa;  d_min = h / tan(&amp;alpha; + FOV_V/2)   |   d_0 = h / tan(&amp;alpha;)   |   d_max = h / tan(&amp;alpha; - FOV_V/2)  (si &amp;alpha; &amp;gt; FOV_V/2)&#xa;• Condition anti-masquage par le nez du kart (hauteur h_nez, recul x_rec) :&#xa;  Il faut tan(&amp;alpha; + FOV_V/2) &amp;lt; (h - h_nez) / x_rec  &amp;rArr;  sinon le capot coupe le bas de l&amp;#39;image !&#xa;• Largeur exacte vue au sol L(d) en 3D (avec profondeur optique Z_c(d) = d&amp;middot;cos(&amp;alpha;) + h&amp;middot;sin(&amp;alpha;)) :&#xa;  L(d) = 2 &amp;middot; (d&amp;middot;cos(&amp;alpha;) + h&amp;middot;sin(&amp;alpha;)) &amp;middot; tan(FOV_H / 2)&#xa;• Taille d&amp;#39;un pixel au sol &amp;amp; largeur en pixels d&amp;#39;une bande blanche (w_lig) :&#xa;  &amp;Delta;y_px(d) = L(d) / N_x  [m/px]   &amp;rArr;   N_px_ligne(d) = w_lig / &amp;Delta;y_px(d)  (Exigence : N_px_ligne &amp;ge; 3 px)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=10;align=left;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="35" y="430" width="555" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_eq2" value="4. RÈGLES DE PLACEMENT SUR LA LARGEUR DU KART (y_cam &amp;isin; [-W_kart/2, +W_kart/2]) :&#xa;• Idéal : Placement centré sur l&amp;#39;axe médian (y_cam = 0) &amp;rArr; symétrie G/D maximale en virage.&#xa;• Si obstacle mécanique (colonne de direction / volant) impose un déport latéral y_cam &amp;ne; 0 :&#xa;  1) Perte de marge côté opposé : il faut vérifier  L(d)/2 - |y_cam| &amp;ge; W_voie/2 + |e_y_max|&#xa;  2) Parallaxe dans l&amp;#39;image : l&amp;#39;axe du kart ne tombe plus au pixel central N_x/2, mais à :&#xa;     u_axe_kart(d) = (N_x / 2) - y_cam &amp;middot; (N_x / L(d))&#xa;  3) Attention algo : comme L(d) dépend de d, u_axe_kart(d) varie entre la ROI proche et la ROI&#xa;     lointaine ! Sans cette compensation par ligne v, le correcteur subit un faux angle &amp;psi; permanent." style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=10;align=left;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="605" y="430" width="520" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="sp_syn" value="COMPROMIS DE RÉGLAGE SUR LE KART : Monter h (ex. 0,60 à 0,85 m sur arceau/support haut) élargit L(d) à courte distance, réduit l&amp;#39;écrasement perspectif des lignes et évite le masquage par le nez, mais augmente Δy_px (moins de pixels par bande blanche). Baisser h améliore les mm/px de près mais rétrécit L(d) (risque de perdre une des 2 lignes en virage) et allonge la zone aveugle." style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f5f5f5;strokeWidth=1.2;fontSize=10;fontStyle=1;align=left;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="35" y="640" width="1090" height="65" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p_v_algo" name="2c. Algo &amp; Cas Limites">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&amp;larr; Retour Suivi de Voie" link="data:page/id,p_voie" id="a_ret">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1">
+            <mxGeometry height="40" width="170" x="40" y="25" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="a_tit" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#f0f0f0;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" value="ALGORITHME SUIVI DE VOIE &amp;amp; CAS LIMITES" vertex="1">
+          <mxGeometry height="45" width="640" x="260" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="a_nom" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" value="CAS NOMINAL (2 lignes visibles)&#xa;• Extraire position ligne gauche y_G et droite y_D&#xa;• Calcul du centre : y_c = (y_G + y_D) / 2&#xa;• Erreur latérale : e_y = y_c - y_kart&#xa;• 2 zones (proche + loin) &amp;rArr; erreur angulaire &amp;psi;" vertex="1">
+          <mxGeometry height="150" width="480" x="60" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a_lim" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" value="CAS LIMITES À GÉRER&#xa;• 1 seule ligne visible (virage serré) : garder largeur mémorisée W_mem&#xa;• Perte totale &amp;lt; 0,5 s : maintien cap odométrie + ralentir&#xa;• Perte totale &amp;gt; 0,5 s : arrêt contrôlé + alerte&#xa;• Ombres / reflets : seuillage adaptatif (pas couleur pure)" vertex="1">
+          <mxGeometry height="150" width="520" x="580" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a_cor" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;fontSize=10.5;align=left;spacingLeft=6;spacingRight=6;" value="LOI DE COMMANDE (CORRECTEUR)&#xa;• Consigne braquage = f(e_y, &amp;psi;, vitesse v)&#xa;• Limitation vitesse automatique en virage ou si confiance faible" vertex="1">
+          <mxGeometry height="90" width="1040" x="60" y="280" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p_obs" name="3. Obstacle Avant">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&amp;larr; Retour Pieuvre Spé" link="data:page/id,p_globale" id="o_ret">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="40" y="30" width="170" height="45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="o_cap" value="Capteurs frontaux&#xa;(LiDAR / ToF / Ultrasons)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="190" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="o_zon" value="Calcul zones sécurité&#xa;(Selon vitesse v et&#xa;distance d_arrêt)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="190" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="o_act" value="Action prioritaire Variateur&#xa;Ralentissement / Arrêt" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="790" y="190" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="oe1" value="Distance d" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="o_cap" target="o_zon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oe2" value="Seuil franchi" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="o_zon" target="o_act">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p_var" name="4. Variateur &amp; Pédales">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&amp;larr; Retour Pieuvre Spé" link="data:page/id,p_globale" id="p_ret">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="40" y="30" width="170" height="45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="p_acc" value="Pédale Accélérateur&#xa;(Consigne pilote)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="140" width="210" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="p_frn" value="Pédale Frein&#xa;(Coupure prioritaire)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="260" width="210" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="p_arb" value="Arbitrage &amp;amp; Bridage&#xa;(Manuel vs Auto&#xa;+ Priorité Obstacle)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="200" width="230" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="p_drv" value="Variateur de vitesse 48V&#xa;(Traction kart)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="200" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="pe1" value="Signal accélérateur" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p_acc" target="p_arb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe2" value="Signal frein" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p_frn" target="p_arb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe3" value="Consigne sécurisée" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p_arb" target="p_drv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p_park" name="5. Stationnement (F1.4)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&amp;larr; Retour Pieuvre Spé" link="data:page/id,p_globale" id="k_ret">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="40" y="30" width="170" height="45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="k_det" value="Détection place libre&#xa;&amp;amp; gabarit" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="190" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="k_trj" value="Planification trajectoire&#xa;(Marche arrière / créneau)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="190" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="k_cmd" value="Commande conjointe&#xa;Direction + Variateur" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="790" y="190" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ke1" value="Dimensions place" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="k_det" target="k_trj">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ke2" value="Angle + Vitesse lente" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="k_trj" target="k_cmd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p_sec" name="6. Sécurité &amp; Logique Câblée">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&amp;larr; Retour Pieuvre Spé" link="data:page/id,p_globale" id="s_ret">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.5;fontStyle=1;fontSize=11.5;" vertex="1" parent="1">
+            <mxGeometry x="40" y="30" width="170" height="45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="s_vol" value="Prise manuelle volant&#xa;(Détection couple / courant)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="130" width="220" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="s_au" value="Arrêt d&amp;#39;Urgence (AU)&#xa;&amp;amp; Pédale de frein" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="260" width="220" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="s_log" value="Logique câblée Carte&#xa;(Portes logiques prioritaires&#xa;sur le microcontrôleur)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="195" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s_cut" value="Coupure / Débrayage&#xa;Direction &amp;amp; Traction" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1.2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="820" y="195" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="se1" value="Reprise pilote" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="s_vol" target="s_log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2" value="AU / Frein" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="s_au" target="s_log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3" value="Coupure matérielle" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="s_log" target="s_cut">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
