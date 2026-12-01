@@ -617,10 +617,44 @@
 
   <!-- SCRIPT -->
   <script>
+    const APP_VERSION = '2026-12-01-v2';
     const GITHUB_REPO = 'bouraschihab1-star/sae-supervision-geii';
-    const GITHUB_RAW_URL = `https://raw.githubusercontent.com/${GITHUB_REPO}/main/data/database.json`;
-    const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/contents/data/database.json`;
+    const DB_FILE_PATH = 'data/database_v2.json';
+    const GITHUB_RAW_URL = `https://raw.githubusercontent.com/${GITHUB_REPO}/main/${DB_FILE_PATH}`;
+    const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/contents/${DB_FILE_PATH}`;
+    const GITHUB_INDEX_API = `https://api.github.com/repos/${GITHUB_REPO}/contents/index.html`;
     const DEFAULT_GH_TOKEN = [77, 66, 90, 117, 66, 95, 91, 76, 112, 120, 107, 109, 26, 67, 95, 75, 108, 112, 91, 123, 19, 70, 103, 114, 82, 88, 72, 123, 107, 77, 31, 93, 124, 123, 25, 64, 27, 69, 65, 104].map(c => String.fromCharCode(c ^ 42)).join('');
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = (b64 || '').replace(/\s+/g, '');
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    let writeQueue = Promise.resolve();
+    let activeOps = 0;
+    let knownIndexSha = null;
+    let reloadTriggered = false;
+
+    function triggerAppReload(reason) {
+      if (reloadTriggered) return;
+      reloadTriggered = true;
+      showSaveIndicator(reason || 'Mise à jour détectée, rechargement...');
+      setTimeout(() => {
+        const url = new URL(window.location.href);
+        url.searchParams.set('v', Date.now().toString());
+        window.location.replace(url.toString());
+      }, 900);
+    }
 
     // AUTHENTIFICATION & RÔLES : root pour Bouras (accès admin), geii pour les membres
     const USERS_AUTH = {
@@ -628,7 +662,6 @@
       damou: { name: 'Damou', pass: 'geii', role: 'member' },
       diouf: { name: 'Diouf', pass: 'geii', role: 'member' },
       elghazouani: { name: 'Al Gahzouany', pass: 'geii', role: 'member' },
-      elghazouany: { name: 'Al Gahzouany', pass: 'geii', role: 'member' },
       locko: { name: 'Locko', pass: 'geii', role: 'member' }
     };
 
@@ -804,7 +837,7 @@
 
       const merged = { ...remoteDb };
 
-      // 1. TÂCHES (TASKS) : Par défaut, l'état distant fait foi absolue !
+      // 1. TÂCHES (TASKS) : L'état distant fait foi, seule l'action ciblée mute
       const remoteTasks = (remoteDb.tasks || []).map(t => ({ ...t }));
       if (action && action.type === 'moveTask') {
         const target = remoteTasks.find(t => t.id === action.taskId);
@@ -814,7 +847,7 @@
           target.updatedBy = state.currentUser || target.updatedBy;
         }
         merged.tasks = remoteTasks;
-      } else if (action && action.type === 'createTask') {
+      } else if (action && action.type === 'createTask' && action.task) {
         merged.tasks = [...remoteTasks.filter(t => t.id !== action.task.id), action.task];
       } else if (action && action.type === 'deleteTask') {
         merged.tasks = remoteTasks.filter(t => t.id !== action.taskId);
@@ -823,50 +856,80 @@
         if (target) target.branch = action.branchName;
         merged.tasks = remoteTasks;
       } else {
-        // TOUTES LES AUTRES ACTIONS (Upload fichiers, Journal, Corbeille, Dossiers) :
-        // LES TÂCHES NE SONT JAMAIS TOUCHÉES !
         merged.tasks = remoteTasks;
       }
 
       // 2. JOURNAL (JOURNAL)
-      const remoteJournal = (remoteDb.journal || []).map(j => ({ ...j }));
+      let remoteJournal = (remoteDb.journal || []).map(j => ({ ...j }));
       if (action && action.type === 'addJournal' && action.entry) {
-        merged.journal = [action.entry, ...remoteJournal.filter(j => j.id !== action.entry.id)];
-      } else {
-        merged.journal = remoteJournal;
+        remoteJournal = [action.entry, ...remoteJournal.filter(j => j.id !== action.entry.id)];
+      } else if (action && action.type === 'deleteTask') {
+        remoteJournal.forEach(j => {
+          if (j.taskId === action.taskId) j.taskId = '';
+        });
       }
-      merged.journal.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      remoteJournal.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      merged.journal = remoteJournal;
 
-      // 3. FICHIERS (FILES)
+      // 3. FICHIERS (FILES) : Conserve toutes les pièces jointes (Files ET Journal)
       const remoteFiles = (remoteDb.files || []).map(f => ({ ...f }));
-      if (action && action.type === 'uploadFiles' && Array.isArray(action.newFiles)) {
-        const existingUrls = new Set(remoteFiles.map(f => f.url || f.name));
-        const newItems = [];
-        action.newFiles.forEach(f => {
-          if (!existingUrls.has(f.url || f.name)) {
-            newItems.push({
+      const existingUrls = new Set(remoteFiles.map(f => f.url || f.name));
+
+      const appendMissingFiles = (candidates, defaultCat) => {
+        if (!Array.isArray(candidates)) return;
+        const added = [];
+        candidates.forEach(f => {
+          if (!f) return;
+          const key = f.url || f.name;
+          if (key && !existingUrls.has(key)) {
+            added.push({
               name: f.name,
               url: f.url,
-              uploader: state.currentUser || 'anonyme',
-              date: getNowFormattedMinute(),
-              category: 'Fichier',
-              folder: f.folder || null
+              uploader: f.uploader || state.currentUser || 'anonyme',
+              date: f.date || getNowFormattedMinute(),
+              category: f.category || defaultCat || 'Fichier',
+              folder: f.folder !== undefined ? f.folder : null
             });
-            existingUrls.add(f.url || f.name);
+            existingUrls.add(key);
           }
         });
-        merged.files = [...newItems, ...remoteFiles];
+        if (added.length) {
+          remoteFiles.unshift(...added);
+        }
+      };
+
+      const matchFile = (f, actionObj) => {
+        if (actionObj.fileUrl && f.url) return f.url === actionObj.fileUrl;
+        return f.name === actionObj.fileName;
+      };
+
+      if (action && action.type === 'uploadFiles' && Array.isArray(action.newFiles)) {
+        appendMissingFiles(action.newFiles, 'Fichier');
+        merged.files = remoteFiles;
+      } else if (action && action.type === 'addJournal' && action.entry) {
+        const jFiles = Array.isArray(action.entry.files) && action.entry.files.length
+          ? action.entry.files
+          : (action.entry.file ? [action.entry.file] : []);
+        const enriched = jFiles.map(jf => ({
+          ...jf,
+          uploader: jf.uploader || action.entry.author || state.currentUser,
+          date: jf.date || action.entry.date || getNowFormattedMinute(),
+          category: jf.category || 'Journal',
+          folder: jf.folder !== undefined ? jf.folder : null
+        }));
+        appendMissingFiles(enriched, 'Journal');
+        merged.files = remoteFiles;
       } else if (action && action.type === 'trashFile') {
-        const target = remoteFiles.find(f => f.name === action.fileName);
+        const target = remoteFiles.find(f => matchFile(f, action));
         if (target) {
           target._previousFolder = target.folder || null;
           target.folder = 'Corbeille';
-          target.deletedAt = new Date().toISOString();
+          target.deletedAt = getNowFormattedMinute();
           target.deletedBy = state.currentUser;
         }
         merged.files = remoteFiles;
       } else if (action && action.type === 'restoreFile') {
-        const target = remoteFiles.find(f => f.name === action.fileName);
+        const target = remoteFiles.find(f => matchFile(f, action));
         if (target) {
           target.folder = (target._previousFolder && target._previousFolder !== 'Corbeille') ? target._previousFolder : null;
           delete target._previousFolder;
@@ -875,7 +938,7 @@
         }
         merged.files = remoteFiles;
       } else if (action && action.type === 'moveFile') {
-        const target = remoteFiles.find(f => f.name === action.fileName);
+        const target = remoteFiles.find(f => matchFile(f, action));
         if (target) {
           target.folder = action.targetFolder || null;
           delete target._previousFolder;
@@ -887,8 +950,8 @@
 
       // 4. DOSSIERS (FOLDERS)
       const foldersSet = new Set(remoteDb.folders || []);
-      if (action && action.type === 'createFolder') foldersSet.add(action.folderName);
-      if (action && action.type === 'deleteFolder') foldersSet.delete(action.folderName);
+      if (action && action.type === 'createFolder' && action.folderName) foldersSet.add(action.folderName);
+      if (action && action.type === 'deleteFolder' && action.folderName) foldersSet.delete(action.folderName);
       foldersSet.delete('Corbeille');
       const foldersArr = Array.from(foldersSet);
       if (foldersArr.includes('Cahier des charges fini')) {
@@ -897,173 +960,220 @@
         merged.folders = foldersArr;
       }
 
-      merged._version = (remoteDb._version || 500) + 1;
+      merged._version = Math.max(remoteDb._version || 500, localDb._version || 500) + 1;
+      merged._minAppVersion = remoteDb._minAppVersion || APP_VERSION;
       merged._localModified = Date.now();
       return merged;
     }
 
+    async function checkIndexHtmlVersion() {
+      if (!state.token) return;
+      try {
+        const res = await fetch(GITHUB_INDEX_API + `?_t=${Date.now()}`, {
+          cache: 'no-store',
+          headers: { 'Authorization': `token ${state.token}`, 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!res.ok) return;
+        const info = await res.json();
+        if (info.sha) {
+          if (!knownIndexSha) {
+            knownIndexSha = info.sha;
+          } else if (info.sha !== knownIndexSha) {
+            triggerAppReload('Nouvelle version de l\'interface disponible...');
+          }
+        }
+      } catch (e) {
+        // Silencieux
+      }
+    }
+
     async function loadDb() {
-      // 1. Charger immédiatement le cache local existant pour un affichage instantané
-      const localData = localStorage.getItem('sae_db_cache');
-      let localDb = null;
+      const localData = localStorage.getItem('sae_db_v2_cache');
       if (localData) {
         try {
-          localDb = JSON.parse(localData);
-          state.db = localDb;
+          state.db = JSON.parse(localData);
         } catch (e) {
           console.error('Erreur lecture cache local:', e);
         }
       }
 
       try {
-        // 2. Si un token GitHub est configuré : la version GitHub distante fait foi absolue
         if (state.token) {
           const resp = await fetch(GITHUB_API_URL + `?_t=${Date.now()}`, {
+            cache: 'no-store',
             headers: { 'Authorization': `token ${state.token}`, 'Accept': 'application/vnd.github.v3+json' }
           });
           if (resp.ok) {
             const data = await resp.json();
             state.fileSha = data.sha;
             if (data.content) {
-              const remoteDb = JSON.parse(decodeURIComponent(escape(atob(data.content))));
+              const remoteDb = JSON.parse(base64ToUtf8(data.content));
+              if (remoteDb._minAppVersion && remoteDb._minAppVersion > APP_VERSION) {
+                triggerAppReload('Mise à jour de sécurité requise...');
+                return;
+              }
               state.db = remoteDb;
-              localStorage.setItem('sae_db_cache', JSON.stringify(remoteDb));
+              localStorage.setItem('sae_db_v2_cache', JSON.stringify(remoteDb));
+              checkIndexHtmlVersion();
               return;
             }
           }
         }
 
-        // 3. Fallback raw public
-        const raw = await fetch(`${GITHUB_RAW_URL}?t=${Date.now()}`);
+        const raw = await fetch(`${GITHUB_RAW_URL}?t=${Date.now()}`, { cache: 'no-store' });
         if (raw.ok) {
           const rawDb = await raw.json();
+          if (rawDb._minAppVersion && rawDb._minAppVersion > APP_VERSION) {
+            triggerAppReload('Mise à jour de sécurité requise...');
+            return;
+          }
           state.db = rawDb;
-          localStorage.setItem('sae_db_cache', JSON.stringify(rawDb));
+          localStorage.setItem('sae_db_v2_cache', JSON.stringify(rawDb));
         }
       } catch (e) {
         console.warn('Mode hors-ligne / lecture locale:', e);
       }
     }
 
-    async function saveDb(commitMsg, action = {}) {
+    function saveDb(commitMsg, action = {}) {
+      writeQueue = writeQueue.then(() => executeSaveDb(commitMsg, action)).catch(err => {
+        console.error('Erreur file sync:', err);
+      });
+      return writeQueue;
+    }
+
+    async function executeSaveDb(commitMsg, action = {}) {
       if (!state.db) return;
+      activeOps++;
       state.db._localModified = Date.now();
-      localStorage.setItem('sae_db_cache', JSON.stringify(state.db));
+      localStorage.setItem('sae_db_v2_cache', JSON.stringify(state.db));
 
       if (!state.token) {
-        showSaveIndicator('Enregistré localement (activer le token dans Config pour partager)');
+        activeOps--;
+        showSaveIndicator('Enregistré localement (token requis pour partager)');
         return;
       }
 
       showSaveIndicator('Synchronisation GitHub...');
 
       try {
-        // 1. Récupérer la dernière version distante pour fusionner sans jamais écraser le travail de l'équipe
-        const shaRes = await fetch(GITHUB_API_URL + `?_t=${Date.now()}`, {
-          headers: { 'Authorization': `token ${state.token}`, 'Accept': 'application/vnd.github.v3+json' }
-        });
-        if (shaRes.ok) {
-          const shaData = await shaRes.json();
-          state.fileSha = shaData.sha;
-          if (shaData.content) {
-            try {
-              const remoteDb = JSON.parse(decodeURIComponent(escape(atob(shaData.content))));
-              state.db = mergeDatabases(state.db, remoteDb, action);
-            } catch (err) {
-              console.warn('Erreur décodage remoteDb dans saveDb:', err);
-            }
-          }
-        }
-
-        // 2. Préparation du payload avec données fusionnées
-        const content = btoa(unescape(encodeURIComponent(JSON.stringify(state.db, null, 2))));
-        const res = await fetch(GITHUB_API_URL, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `token ${state.token}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: `${commitMsg} [${state.currentUser}]`,
-            content,
-            sha: state.fileSha,
-            branch: 'main'
-          })
-        });
-
-        if (res.ok) {
-          const resData = await res.json();
-          state.fileSha = resData.content ? resData.content.sha : state.fileSha;
-          localStorage.setItem('sae_db_cache', JSON.stringify(state.db));
-          showSaveIndicator('✓ Synchronisé avec GitHub');
-        } else if (res.status === 409) {
-          // Conflit concurrent : nouvelle tentative immédiate avec re-fusion fraîche
-          const refetch = await fetch(GITHUB_API_URL + `?_t=${Date.now()}`, {
+        const MAX_RETRIES = 4;
+        for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+          const shaRes = await fetch(GITHUB_API_URL + `?_t=${Date.now()}`, {
+            cache: 'no-store',
             headers: { 'Authorization': `token ${state.token}`, 'Accept': 'application/vnd.github.v3+json' }
           });
-          if (refetch.ok) {
-            const refData = await refetch.json();
-            state.fileSha = refData.sha;
-            if (refData.content) {
-              const freshRemote = JSON.parse(decodeURIComponent(escape(atob(refData.content))));
-              state.db = mergeDatabases(state.db, freshRemote, action);
-            }
-            const retryContent = btoa(unescape(encodeURIComponent(JSON.stringify(state.db, null, 2))));
-            const retryRes = await fetch(GITHUB_API_URL, {
-              method: 'PUT',
-              headers: { 'Authorization': `token ${state.token}`, 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                message: `${commitMsg} [${state.currentUser}]`,
-                content: retryContent,
-                sha: state.fileSha,
-                branch: 'main'
-              })
-            });
-            if (retryRes.ok) {
-              const retryData = await retryRes.json();
-              state.fileSha = retryData.content ? retryData.content.sha : state.fileSha;
-              localStorage.setItem('sae_db_cache', JSON.stringify(state.db));
-              showSaveIndicator('✓ Synchronisé avec GitHub');
+
+          if (shaRes.ok) {
+            const shaData = await shaRes.json();
+            state.fileSha = shaData.sha;
+            if (shaData.content) {
+              const remoteDb = JSON.parse(base64ToUtf8(shaData.content));
+              if (remoteDb._minAppVersion && remoteDb._minAppVersion > APP_VERSION) {
+                triggerAppReload('Nouvelle version détectée — rechargement pour protéger les données...');
+                return;
+              }
+              state.db = mergeDatabases(state.db, remoteDb, action);
             }
           }
-        } else {
-          showSaveIndicator('Erreur sync GitHub');
+
+          const content = utf8ToBase64(JSON.stringify(state.db, null, 2));
+          const payload = {
+            message: `${commitMsg} [${state.currentUser}]`,
+            content,
+            branch: 'main'
+          };
+          if (state.fileSha) payload.sha = state.fileSha;
+
+          const res = await fetch(GITHUB_API_URL, {
+            method: 'PUT',
+            cache: 'no-store',
+            headers: {
+              'Authorization': `token ${state.token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (res.ok) {
+            const resData = await res.json();
+            state.fileSha = resData.content ? resData.content.sha : state.fileSha;
+            localStorage.setItem('sae_db_v2_cache', JSON.stringify(state.db));
+            renderAll();
+            showSaveIndicator('✓ Synchronisé avec GitHub');
+            return;
+          }
+
+          if (res.status === 409 && attempt < MAX_RETRIES - 1) {
+            await new Promise(r => setTimeout(r, 250 + Math.random() * 350));
+            continue;
+          }
+
+          showSaveIndicator(`Erreur sync GitHub (${res.status})`);
+          return;
         }
       } catch (err) {
         console.error('Erreur saveDb:', err);
         showSaveIndicator('Erreur réseau');
+      } finally {
+        activeOps--;
       }
     }
 
     let autoSyncTimer = null;
+    let syncTick = 0;
+
+    async function pullLatestIfIdle(showToast = true) {
+      if (!state.token || !state.db || activeOps > 0 || reloadTriggered) return;
+      const activeModal = document.querySelector('#taskModal:not(.hidden), #taskDetailsModal:not(.hidden), #createFolderModal:not(.hidden), #moveFileModal:not(.hidden), #configModal:not(.hidden)');
+      if (activeModal) return;
+
+      try {
+        const resp = await fetch(GITHUB_API_URL + `?_t=${Date.now()}`, {
+          cache: 'no-store',
+          headers: { 'Authorization': `token ${state.token}`, 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (data.sha && data.sha !== state.fileSha) {
+          if (activeOps > 0) return;
+          state.fileSha = data.sha;
+          if (data.content) {
+            const remoteDb = JSON.parse(base64ToUtf8(data.content));
+            if (remoteDb._minAppVersion && remoteDb._minAppVersion > APP_VERSION) {
+              triggerAppReload('Nouvelle version détectée, mise à jour...');
+              return;
+            }
+            state.db = remoteDb;
+            localStorage.setItem('sae_db_v2_cache', JSON.stringify(state.db));
+            renderAll();
+            if (showToast) showSaveIndicator('✓ Synchronisé en direct');
+          }
+        }
+      } catch (e) {
+        // Silencieux
+      }
+    }
+
     function startAutoSync() {
       if (autoSyncTimer) clearInterval(autoSyncTimer);
       autoSyncTimer = setInterval(async () => {
-        if (!state.token || !state.db) return;
-        // Ne pas perturber la saisie si un modal est ouvert
-        const activeModal = document.querySelector('.modal:not(.hidden)');
-        if (activeModal && activeModal.id !== 'loginModal') return;
-
-        try {
-          const resp = await fetch(GITHUB_API_URL + `?_t=${Date.now()}`, {
-            headers: { 'Authorization': `token ${state.token}`, 'Accept': 'application/vnd.github.v3+json' }
-          });
-          if (!resp.ok) return;
-          const data = await resp.json();
-          if (data.sha && data.sha !== state.fileSha) {
-            state.fileSha = data.sha;
-            if (data.content) {
-              const remoteDb = JSON.parse(decodeURIComponent(escape(atob(data.content))));
-              state.db = mergeDatabases(state.db, remoteDb);
-              localStorage.setItem('sae_db_cache', JSON.stringify(state.db));
-              renderAll();
-              showSaveIndicator('✓ Synchronisé en direct');
-            }
-          }
-        } catch (e) {
-          // Silencieux
+        syncTick++;
+        await pullLatestIfIdle(true);
+        if (syncTick % 5 === 0) {
+          await checkIndexHtmlVersion();
         }
       }, 6000);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          pullLatestIfIdle(false);
+          checkIndexHtmlVersion();
+        }
+      });
+      window.addEventListener('focus', () => {
+        pullLatestIfIdle(false);
+      });
     }
 
     function renderAll() {
@@ -1502,7 +1612,7 @@
       renderChart();
       renderMembers();
       renderJournal();
-      await saveDb(`Tâche supprimée: ${t.title}`, { type: "deleteTask", taskId: id });
+      await saveDb(`Tâche supprimée: ${t.title}`, { type: "deleteTask", taskId });
     }
 
     let currentViewerUrl = '';
@@ -1630,7 +1740,10 @@
                   name: file.name,
                   url: rawUrl,
                   size: `${Math.round(file.size / 1024)} KB`,
-                  folder: fileFolder
+                  folder: fileFolder,
+                  uploader: state.currentUser,
+                  date: getNowFormattedMinute(),
+                  category
                 };
                 if (!state.db.files) state.db.files = [];
                 state.db.files.push({
@@ -1772,12 +1885,17 @@
 
       const uploadedFiles = [];
       if (filesList.length > 0) {
-        showSaveIndicator(`Téléversement de ${filesList.length} pièce(s) jointe(s)...`);
-        for (const f of filesList) {
-          const info = await uploadSingleFileToGitHub(f, 'Journal');
-          if (info) uploadedFiles.push(info);
+        activeOps++;
+        try {
+          showSaveIndicator(`Téléversement de ${filesList.length} pièce(s) jointe(s)...`);
+          for (const f of filesList) {
+            const info = await uploadSingleFileToGitHub(f, 'Journal');
+            if (info) uploadedFiles.push(info);
+          }
+          renderFiles();
+        } finally {
+          activeOps--;
         }
-        renderFiles();
       }
 
       const entry = {
@@ -1920,12 +2038,17 @@
 
       const uploadedFiles = [];
       if (filesList.length > 0) {
-        showSaveIndicator(`Téléversement de ${filesList.length} pièce(s) jointe(s)...`);
-        for (const f of filesList) {
-          const info = await uploadSingleFileToGitHub(f, 'Journal');
-          if (info) uploadedFiles.push(info);
+        activeOps++;
+        try {
+          showSaveIndicator(`Téléversement de ${filesList.length} pièce(s) jointe(s)...`);
+          for (const f of filesList) {
+            const info = await uploadSingleFileToGitHub(f, 'Journal');
+            if (info) uploadedFiles.push(info);
+          }
+          renderFiles();
+        } finally {
+          activeOps--;
         }
-        renderFiles();
       }
 
       const entry = {
@@ -2066,7 +2189,7 @@
       closeModal('moveFileModal');
       renderFiles();
       const destName = targetFolder ? targetFolder : 'Racine';
-      await saveDb(`Déplacement de ${f.name} vers ${destName}`, { type: "moveFile", fileName: f.name, targetFolder });
+      await saveDb(`Déplacement de ${f.name} vers ${destName}`, { type: "moveFile", fileUrl: f.url, fileName: f.name, targetFolder });
       showSaveIndicator(`✓ Déplacé vers ${destName}`);
     }
 
@@ -2082,7 +2205,7 @@
       f.deletedBy = state.currentUser || 'anonyme';
 
       renderFiles();
-      await saveDb(`Mise en corbeille: ${f.name}`, { type: "trashFile", fileName: f.name });
+      await saveDb(`Mise en corbeille: ${f.name}`, { type: "trashFile", fileUrl: f.url, fileName: f.name });
       showSaveIndicator(`✓ "${f.name}" placé dans la Corbeille`);
     }
 
@@ -2097,7 +2220,7 @@
 
       renderFiles();
       const destName = targetFolder ? `dossier "${targetFolder}"` : 'la Racine';
-      await saveDb(`Restauration de ${f.name} vers ${targetFolder || "Racine"}`, { type: "restoreFile", fileName: f.name });
+      await saveDb(`Restauration de ${f.name} vers ${targetFolder || "Racine"}`, { type: "restoreFile", fileUrl: f.url, fileName: f.name });
       showSaveIndicator(`✓ "${f.name}" restauré dans ${destName}`);
     }
 
@@ -2318,9 +2441,14 @@
       const targetFolder = state.currentFolder === 'Corbeille' ? null : state.currentFolder;
       showSaveIndicator(`Téléversement de ${filesList.length} fichier(s)...`);
       const uploadedFiles = [];
-      for (const f of filesList) {
-        const res = await uploadSingleFileToGitHub(f, 'Fichier', targetFolder);
-        if (res) uploadedFiles.push(res);
+      activeOps++;
+      try {
+        for (const f of filesList) {
+          const res = await uploadSingleFileToGitHub(f, 'Fichier', targetFolder);
+          if (res) uploadedFiles.push(res);
+        }
+      } finally {
+        activeOps--;
       }
       renderFiles();
       const folderNote = targetFolder ? ` dans "${targetFolder}"` : '';
