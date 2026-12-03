@@ -1,6 +1,6 @@
 {
-  "_version": 601,
-  "_localModified": 1796163064825,
+  "_version": 602,
+  "_localModified": 1796322589429,
   "project": {
     "title": "SAÉ BUT3 GEII Troyes - Supervision & Avancement",
     "sub_title": "Véhicule Autonome et Domotique (Promo 2025-2026)",
@@ -250,6 +250,19 @@
     }
   ],
   "journal": [
+    {
+      "id": "J8990",
+      "date": "2026-12-03 19:29",
+      "author": "diouf",
+      "title": "Analyse fonctionnelle Alimentation Kart",
+      "content": "Dossier de l'analyse et schémas fonctionnels (pieuvre, sysML etc..), fichiers à rajouter prochainement",
+      "taskId": "T101",
+      "tags": [
+        "Avancement"
+      ],
+      "file": null,
+      "files": []
+    },
     {
       "id": "J4388",
       "date": "2026-12-01 23:11",
