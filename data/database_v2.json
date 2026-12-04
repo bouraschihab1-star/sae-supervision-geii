@@ -1,6 +1,6 @@
 {
-  "_version": 603,
-  "_localModified": 1796378914984,
+  "_version": 604,
+  "_localModified": 1796378932503,
   "project": {
     "title": "SAÉ BUT3 GEII Troyes - Supervision & Avancement",
     "sub_title": "Véhicule Autonome et Domotique (Promo 2025-2026)",
@@ -228,10 +228,12 @@
       "assignee": "diouf",
       "milestone": "L1",
       "desc": "Volet 2 : GTB — Arrosage automatique.\n\nDescription synthétique : Déclenchement si humidité sol < 30 % (débit 0,2-0,5 L/min, 30 s max) + sécurité niveau bas.\n\nSpécifications clés : Humidité < 30 %, débit 0,2-0,5 L/min, tempo max 30 s.\nNiveau de difficulté : 3.0/10 (Faible).\nJustification : Logique combinatoire basique avec sécurités anti-marche à sec et anti-débordement faciles à tester.",
-      "status": "todo",
+      "status": "in_progress",
       "branch": "task/t109-f25-arrosage-automatique",
       "creator": "damou",
-      "createdAt": "2026-11-27T10:55:00.000Z"
+      "createdAt": "2026-11-27T10:55:00.000Z",
+      "updatedAt": "2026-12-04T10:08:52.502Z",
+      "updatedBy": "diouf"
     },
     {
       "id": "T110",
