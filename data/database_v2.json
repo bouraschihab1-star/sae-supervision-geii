@@ -1,6 +1,6 @@
 {
-  "_version": 602,
-  "_localModified": 1796322589429,
+  "_version": 603,
+  "_localModified": 1796378914984,
   "project": {
     "title": "SAÉ BUT3 GEII Troyes - Supervision & Avancement",
     "sub_title": "Véhicule Autonome et Domotique (Promo 2025-2026)",
@@ -251,6 +251,37 @@
   ],
   "journal": [
     {
+      "id": "J4523",
+      "date": "2026-12-04 11:08",
+      "author": "diouf",
+      "title": "dossier analyse fonctionnelle",
+      "content": "dossier d'analyse fonctionnelle avec tous les schémas et les tableaux.",
+      "taskId": "T101",
+      "tags": [
+        "Avancement"
+      ],
+      "file": {
+        "name": "Analyse fonctionnelle [F1.1] - Alimentation et batteries 48 V du kart-1.pdf",
+        "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1796378912444_Analyse_fonctionnelle__F1.1__-_Alimentation_et_batteries_48_V_du_kart-1.pdf",
+        "size": "860 KB",
+        "folder": null,
+        "uploader": "diouf",
+        "date": "2026-12-04 11:08",
+        "category": "Journal"
+      },
+      "files": [
+        {
+          "name": "Analyse fonctionnelle [F1.1] - Alimentation et batteries 48 V du kart-1.pdf",
+          "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1796378912444_Analyse_fonctionnelle__F1.1__-_Alimentation_et_batteries_48_V_du_kart-1.pdf",
+          "size": "860 KB",
+          "folder": null,
+          "uploader": "diouf",
+          "date": "2026-12-04 11:08",
+          "category": "Journal"
+        }
+      ]
+    },
+    {
       "id": "J8990",
       "date": "2026-12-03 19:29",
       "author": "diouf",
@@ -414,6 +445,14 @@
     }
   ],
   "files": [
+    {
+      "name": "Analyse fonctionnelle [F1.1] - Alimentation et batteries 48 V du kart-1.pdf",
+      "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1796378912444_Analyse_fonctionnelle__F1.1__-_Alimentation_et_batteries_48_V_du_kart-1.pdf",
+      "uploader": "diouf",
+      "date": "2026-12-04 11:08",
+      "category": "Journal",
+      "folder": null
+    },
     {
       "name": "pieuvre_bouras_spe.drawio",
       "url": "https://raw.githubusercontent.com/bouraschihab1-star/sae-supervision-geii/main/uploads/1796163062241_pieuvre_bouras_spe.drawio",
